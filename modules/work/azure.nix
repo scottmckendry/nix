@@ -23,6 +23,9 @@
           bicep
           csharp-ls
           dotnet-combined
+          openssl
+          powershell
+          zizmor
         ];
 
         environment.sessionVariables = {

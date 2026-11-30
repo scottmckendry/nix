@@ -33,6 +33,7 @@
           libsecret
           playerctl
           tela-icon-theme
+          vlc
           wl-clipboard
           wl-mirror
           xwayland-satellite

@@ -22,7 +22,6 @@
       intune
       networking
       niri
-      packages
       podman
       shells
       syncthing

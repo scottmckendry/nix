@@ -14,9 +14,23 @@
       in
       {
         environment.shells = [ pkgs.nushell ];
-        environment.systemPackages = [
-          pkgs.carapace
-          pkgs.eza
+        environment.systemPackages = with pkgs; [
+          btop
+          carapace
+          eza
+          fd
+          fetch
+          jq
+          just
+          k9s
+          killall
+          nodejs
+          python3
+          ripgrep
+          tokei
+          tree
+          unzip
+          wget
         ];
 
         environment.sessionVariables = {

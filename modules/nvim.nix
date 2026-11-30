@@ -13,6 +13,8 @@
         gh-markdown-preview
         imagemagick
         neovim
+        gcc
+        gnumake
         nixd
         nixfmt
         pi-coding-agent

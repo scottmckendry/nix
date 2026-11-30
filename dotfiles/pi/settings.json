@@ -1,12 +1,11 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.6.1",
   "theme": "cyberdream",
-  "showCacheMissNotices": true,
   "defaultThinkingLevel": "low",
   "tuiMode": "fullscreen",
   "fullscreenScrollbar": "hidden",
-  "defaultProvider": "opencode-go",
-  "defaultModel": "glm-5.3-flash",
+  "defaultProvider": "github-copilot",
+  "defaultModel": "gpt-6.2-sol",
   "steeringMode": "all",
   "quietStartup": false,
   "doubleEscapeAction": "none",
@@ -17,9 +16,15 @@
     "/home/scott/git/pi-copium/"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0"
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
   },
   "terminal": {
     "showTerminalProgress": true
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
   }
 }

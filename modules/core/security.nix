@@ -38,8 +38,6 @@
             login.enableGnomeKeyring = true;
             sudo.u2fAuth = true;
             su.u2fAuth = true;
-            quickshell.u2fAuth = true;
-            quickshell.enableGnomeKeyring = true;
           };
         };
       };

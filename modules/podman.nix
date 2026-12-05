@@ -29,7 +29,7 @@
           defaultNetwork.settings.dns_enabled = true;
         };
 
-        users.users.${host.settings.fleet.primaryUser} = {
+        users.users.${host.primaryUser} = {
           # Subuid/subgid ranges for rootless userns mapping
           subUidRanges = [
             {

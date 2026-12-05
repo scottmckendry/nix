@@ -10,7 +10,7 @@
         ...
       }:
       let
-        dir = "${config.users.users.${host.settings.fleet.primaryUser}.home}/.config/niri";
+        dir = "${config.users.users.${host.primaryUser}.home}/.config/niri";
         niri-select-outputs = pkgs.writeShellApplication {
           name = "niri-select-outputs";
           runtimeInputs = [ pkgs.usbutils ];

@@ -1,21 +1,10 @@
 { theme, lib, ... }:
 {
   den.aspects.git = {
-    settings = {
-      name = lib.mkOption {
-        type = lib.types.str;
-        description = "Git author name";
-      };
-      email = lib.mkOption {
-        type = lib.types.str;
-        description = "Git author email";
-      };
-    };
-
     hjem =
       { pkgs, user, ... }:
       let
-        cfg = user.settings.git;
+        cfg = user.git;
 
         gitConfig = {
           user = {

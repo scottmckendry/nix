@@ -4,7 +4,7 @@
     nixos =
       { config, host, ... }:
       let
-        user = host.settings.fleet.primaryUser;
+        user = host.primaryUser;
       in
       {
         services.syncthing = {

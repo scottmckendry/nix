@@ -17,8 +17,8 @@
             RWSO/N13S5FySmCJeP8Jh7aPVYeE1h9ZPN75Okp+F1TjtvD9z0KPMYWq
           '';
         };
-        user = config.users.users.${host.settings.fleet.primaryUser};
-        repo = host.settings.fleet.repoRoot;
+        user = config.users.users.${host.primaryUser};
+        repo = host.repoRoot;
         cacheDir = "${user.home}/.cache";
         statusFile = "${cacheDir}/nix-update-status";
         statusTmp = "${statusFile}.tmp";

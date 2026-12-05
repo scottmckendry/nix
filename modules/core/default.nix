@@ -1,7 +1,6 @@
 { den, ... }:
 {
   den.aspects.core.includes = with den.aspects; [
-    fleet
     boot
     security
     swap

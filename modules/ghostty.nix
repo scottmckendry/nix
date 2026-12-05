@@ -8,7 +8,7 @@
   den.aspects.ghostty.hjem =
     { host, pkgs, ... }:
     let
-      mkSym = utils.mkSymlink host.settings.fleet.repoRoot pkgs;
+      mkSym = utils.mkSymlink host.repoRoot pkgs;
       haunt = inputs.haunt.packages.${pkgs.stdenv.hostPlatform.system}.default;
     in
     {

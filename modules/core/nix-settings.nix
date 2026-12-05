@@ -28,7 +28,7 @@
         programs.nix-ld.enable = true;
         programs.nh = {
           enable = true;
-          flake = host.settings.fleet.repoRoot;
+          flake = host.repoRoot;
           clean.enable = true;
           clean.extraArgs = "--keep-since 4d --keep 3";
         };

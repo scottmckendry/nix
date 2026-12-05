@@ -1,25 +1,14 @@
-{ lib, ... }:
 {
   den.aspects.power-management = {
-    includes = [
-      (
-        { host, ... }:
-        let
-          resumeOffset = host.settings.swap.resumeOffset;
-          luksDevices = host.settings.luks.devices;
-        in
-        {
-          nixos = {
-            boot.kernelParams = lib.optional (resumeOffset != null) "resume_offset=${toString resumeOffset}";
-            boot.resumeDevice = lib.mkIf (luksDevices != [ ]) "/dev/mapper/${builtins.head luksDevices}";
-          };
-        }
-      )
-    ];
-
+    # Hibernation wiring: the resume offset comes from the swapfile and the
+    # resume device is the LUKS mapper, so both are read from the host here
+    # rather than from the swap and luks aspects.
     nixos =
-      { pkgs, ... }:
+      { host, pkgs, ... }:
       {
+        boot.kernelParams = [ "resume_offset=${toString host.swap.resumeOffset}" ];
+        boot.resumeDevice = "/dev/mapper/${builtins.head host.luks.devices}";
+
         environment.systemPackages = [ pkgs.brightnessctl ];
 
         powerManagement.enable = true;

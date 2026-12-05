@@ -3,7 +3,7 @@
   den.aspects.nvim.hjem =
     { host, pkgs, ... }:
     let
-      mkSym = utils.mkSymlink host.settings.fleet.repoRoot pkgs;
+      mkSym = utils.mkSymlink host.repoRoot pkgs;
     in
     {
       packages = with pkgs; [

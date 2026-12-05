@@ -16,7 +16,7 @@
         ...
       }:
       let
-        home = config.users.users.${host.settings.fleet.primaryUser}.home;
+        home = config.users.users.${host.primaryUser}.home;
       in
       {
         programs.niri = {
@@ -68,7 +68,7 @@
     provides.to-users.hjem =
       { host, pkgs, ... }:
       let
-        mkSym = utils.mkSymlink host.settings.fleet.repoRoot pkgs;
+        mkSym = utils.mkSymlink host.repoRoot pkgs;
       in
       {
         files = {

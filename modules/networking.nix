@@ -1,19 +1,12 @@
-{ ... }:
+{ den, ... }:
 {
   den.aspects.networking = {
-    includes = [
-      (
-        { host, ... }:
-        {
-          nixos.networking.hostName = host.hostName;
-          nixos.environment.sessionVariables.HOSTNAME = host.hostName;
-        }
-      )
-    ];
-
+    includes = [ den.batteries.hostname ];
     nixos =
-      { ... }:
+      { host, ... }:
       {
+        environment.sessionVariables.HOSTNAME = host.hostName;
+
         networking.networkmanager.enable = true;
 
         hardware.bluetooth.enable = true;

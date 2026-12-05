@@ -7,9 +7,9 @@
       den.aspects.ghostty
       den.aspects.librewolf
       den.aspects.nvim
-      den.provides.define-user
-      den.provides.primary-user
-      (den.provides.user-shell "nushell")
+      den.batteries.define-user
+      den.batteries.primary-user
+      (den.batteries.user-shell "nushell")
     ];
   };
 

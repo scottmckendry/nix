@@ -52,6 +52,7 @@
         services.displayManager.dux-greeter = {
           enable = true;
           compositor.name = "niri";
+          compositor.customConfig = builtins.readFile ../../dotfiles/niri/greeter.kdl;
           configHome = home;
         };
 

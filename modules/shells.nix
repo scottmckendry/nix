@@ -170,7 +170,7 @@
 
             source /etc/nushell/carapace.nu
             source ${pkgs.fzf}/share/fzf/key-bindings.nu
-            source /etc/nushell/fzf-completion.nu
+            source ${pkgs.fzf}/share/fzf/completion.nu
             source /etc/nushell/zoxide.nu
           '';
         };
@@ -179,13 +179,6 @@
           ${lib.getExe pkgs.carapace} _carapace nushell > $out
           sed -i '1c\$env.PATH = ($env.PATH | split row (char esep) | where { $in != ($env.HOME | path join ".config/carapace/bin") } | prepend ($env.HOME | path join ".config/carapace/bin"))' $out
         '';
-
-        # TODO: Replace this backport with ${pkgs.fzf}/share/fzf/completion.nu once nixpkgs ships fzf > 0.74.5.
-        environment.etc."nushell/fzf-completion.nu".source = pkgs.fetchurl {
-          name = "fzf-completion.nu";
-          url = "https://raw.githubusercontent.com/junegunn/fzf/55c122f1a0e1340546c8709682bea5561fe0e8fd/shell/completion.nu";
-          hash = "sha256-O+2LEwn2A++nnvuwg/aFyZ+gfSQuEoMYsa9Q/pCyx1U=";
-        };
 
         environment.etc."nushell/zoxide.nu".source = pkgs.runCommandLocal "zoxide-init.nu" { } ''
           ${lib.getExe pkgs.zoxide} init nushell --cmd cd > $out

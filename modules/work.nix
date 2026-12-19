@@ -32,6 +32,7 @@
           libreoffice
           openssl
           powershell
+          quickemu
           remmina
           teams-for-linux
           zizmor

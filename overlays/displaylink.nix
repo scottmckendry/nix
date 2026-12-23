@@ -19,6 +19,15 @@ let
       builtins.head matches;
 in
 {
+  # TODO: remove when nixpgks fixes
+  linuxPackages_latest = prev.linuxPackages_latest.extend (
+    _kfinal: kprev: {
+      evdi = kprev.evdi.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ./patches/evdi-linux-7.4.patch ];
+      });
+    }
+  );
+
   displaylink = prev.displaylink.overrideAttrs (old: {
     src = final.fetchurl {
       inherit (src) name hash;

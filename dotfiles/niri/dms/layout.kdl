@@ -4,12 +4,14 @@
 // ! PLACE YOUR CUSTOM CONFIGURATION ELSEWHERE !
 
 layout {
+    gaps 16
+
     border {
-        width 1
+        width 2
     }
 
     focus-ring {
-        width 1
+        width 2
     }
 }
 
@@ -18,4 +20,9 @@ window-rule {
     clip-to-geometry true
     tiled-state true
     draw-border-with-background false
+}
+
+layer-rule {
+    match namespace="^dms:notification-popup$"
+    block-out-from "screencast" kind="hide"
 }

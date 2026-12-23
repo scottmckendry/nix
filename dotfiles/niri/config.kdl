@@ -7,6 +7,7 @@ include "windowrules.kdl"
 
 // DMS
 include "dms/alttab.kdl"
+include "dms/animations.kdl"
 include "dms/binds.kdl"
 include "dms/colors.kdl"
 include "dms/cursor.kdl"

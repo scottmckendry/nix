@@ -33,10 +33,6 @@
           clean.extraArgs = "--keep-since 4d --keep 3";
         };
 
-        # TODO: remove this workaround when python-doc fix is in unstable channel:
-        # https://github.com/NixOS/nixpkgs/issues/607229
-        documentation.doc.enable = false;
-
         nixpkgs.config.allowUnfree = true;
         nixpkgs.overlays = import ../../overlays { inherit inputs; };
         boot.kernelPackages = pkgs.linuxPackages_latest;

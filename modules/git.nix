@@ -27,6 +27,7 @@
 
         lazygitConfig = {
           notARepository = "skip";
+          update.method = "never";
           gui = {
             mouseEvents = false;
             nerdFontsVersion = "3";

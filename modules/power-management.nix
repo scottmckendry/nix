@@ -6,7 +6,11 @@
     nixos =
       { host, pkgs, ... }:
       {
-        boot.kernelParams = [ "resume_offset=${toString host.swap.resumeOffset}" ];
+        boot.kernelParams = [
+          "resume_offset=${toString host.swap.resumeOffset}"
+          "usbcore.autosuspend=-1" # disable autosuspend globally
+          "usbcore.quirks=17e9:6006:k" # apply USB_QUIRK_NO_LPM to Dell D6000 dock
+        ];
         boot.resumeDevice = "/dev/mapper/${builtins.head host.luks.devices}";
 
         environment.systemPackages = [ pkgs.brightnessctl ];
@@ -19,6 +23,7 @@
             PCIE_ASPM_ON_BAT = "powersupersave";
             PLATFORM_PROFILE_ON_BAT = "low-power";
             RUNTIME_PM_ON_AC = "auto";
+            USB_AUTOSUSPEND = 0; # disable autosuspend globally
           };
         };
         services.power-profiles-daemon.enable = false; # conflicts with TLP

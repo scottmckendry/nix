@@ -83,7 +83,12 @@
       "enabled": true,
       "position": 0,
       "screenPreferences": [
-        "all"
+        {
+          "model": "G34WQC"
+        },
+        {
+          "model": "LQ144P1JX01"
+        }
       ],
       "showOnLastDisplay": true,
       "leftWidgets": [
@@ -590,12 +595,20 @@
   "matugenScheme": "scheme-neutral",
   "matugenSpec": "dms",
   "matugenSurfaceTint": "default",
-  "niriLayoutGapsOverride": 16,
+  "niriLayoutGapsOverride": 24,
   "springBounce": 1,
   "motionDuration": 1,
   "motionEffect": 1,
   "compositorAnimationPreset": "stock",
   "compositorAnimationOverrides": {},
   "batteryPopoutPowerStyle": "circle",
-  "batteryPopoutStyle": "card"
+  "batteryPopoutStyle": "card",
+  "lockBeforeSuspend": true,
+  "acLockTimeout": 1200,
+  "acMonitorTimeout": 1800,
+  "acPostLockMonitorTimeout": 600,
+  "batteryLockTimeout": 600,
+  "batteryMonitorTimeout": 900,
+  "batteryPostLockMonitorTimeout": 300,
+  "batterySuspendTimeout": 1200
 }

@@ -19,7 +19,7 @@ local servers = {
     "gopls",
     "html",
     "jsonls",
-    "nixd",
+    "nib",
     "ols",
     "powershell_es",
     "rust_analyzer",
@@ -37,3 +37,4 @@ end
 
 vim.lsp.enable(enabled)
 vim.lsp.inline_completion.enable(true)
+vim.lsp.inlay_hint.enable(true)

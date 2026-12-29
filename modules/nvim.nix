@@ -1,9 +1,15 @@
-{ utils, theme, ... }:
+{
+  utils,
+  theme,
+  inputs,
+  ...
+}:
 {
   den.aspects.nvim.hjem =
     { host, pkgs, ... }:
     let
       mkSym = utils.mkSymlink host.repoRoot pkgs;
+      nib = inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default;
     in
     {
       packages = with pkgs; [
@@ -15,7 +21,7 @@
         neovim
         gcc
         gnumake
-        nixd
+        nib
         nixfmt
         pi-coding-agent
         powershell-editor-services

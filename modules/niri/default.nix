@@ -1,6 +1,5 @@
 {
   den,
-  inputs,
   theme,
   utils,
   ...
@@ -19,10 +18,7 @@
         home = config.users.users.${host.primaryUser}.home;
       in
       {
-        programs.niri = {
-          enable = true;
-          package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri;
-        };
+        programs.niri.enable = true;
 
         environment.systemPackages = with pkgs; [
           adw-gtk3
